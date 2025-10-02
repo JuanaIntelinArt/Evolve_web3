@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolve: El Futuro Modular de Blockchain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Corporate Blue / Dark Mode (Slate 900) -->
+    <!-- Application Structure Plan: Se ha diseñado una SPA temática con una barra de navegación lateral fija. Esta estructura permite al usuario explorar conceptos complejos de forma no lineal, saltando a secciones de interés como la 'Arquitectura' o el 'Flujo de Transacción'. La interacción clave es un diagrama de flujo guiado paso a paso, elegido porque el proceso de una transacción es el concepto más complejo y se beneficia enormemente de una visualización dinámica para mejorar la comprensión del usuario. -->
+    <!-- Visualization & Content Choices: 1. Dilema de Despliegue -> Goal: Compare -> Viz: Pestañas interactivas -> Interaction: Clic para mostrar pros/contras -> Justification: Clarifica el problema que Evolve resuelve. | 2. Arquitectura Modular -> Goal: Organize -> Viz: Diagrama de capas -> Interaction: Hover para ver detalles -> Justification: Visualiza la separación de responsabilidades. | 3. Flujo de Transacción -> Goal: Explain Process -> Viz: Diagrama de flujo paso a paso -> Interaction: Botones para avanzar en el flujo -> Justification: Descompone un proceso complejo en pasos digeribles. | 4. Soberanía -> Goal: Compare -> Viz: Tarjetas comparativas lado a lado -> Interaction: Efecto visual al pasar el cursor -> Justification: Refuerza la analogía clave de 'propietario vs inquilino'. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Colors: Dark background (Slate 900), Light text */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* bg-slate-900: Deep Blue/Gray */
+            color: #E5E7EB; /* Dark Mode Text: Light Gray */
+        }
+        /* Navigation Active State */
+        .nav-link.active {
+            background-color: #334155; /* bg-slate-700 */
+            color: #60A5FA; /* blue-400 */
+            font-weight: 700;
+        }
+        /* Flow Diagram Transitions */
+        .step-item {
+            transition: all 0.5s ease-in-out;
+        }
+        .step-item.active {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+            border-color: #60A5FA; /* blue-400 */
+        }
+        .flow-path {
+             transition: all 0.5s ease-in-out;
+        }
+        .flow-path.active {
+            opacity: 1;
+        }
+        /* Component Highlight (JS interaction) */
+        .component-highlight.active {
+            background-color: #3B82F6; /* bg-blue-500 */
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body class="antialiased bg-slate-900">
+
+    <div class="relative min-h-screen md:flex">
+        <!-- Navegación Lateral -->
+        <aside class="z-20 hidden w-64 py-4 px-2 overflow-y-auto bg-slate-800 md:block flex-shrink-0 fixed h-full">
+            <div class="py-4 text-gray-200">
+                <a class="ml-6 text-lg font-bold text-blue-400" href="#">
+                    Evolve Explorer
+                </a>
+                <ul class="mt-6" id="nav-menu">
+                    <!-- Hoja 1: Evolve: Redefiniendo -->
+                    <li><a href="#evolve-redefiniendo" class="nav-link flex items-center px-6 py-3 text-base transition-colors duration-150 rounded-lg hover:bg-slate-700">Evolve: Launch Stack</a></li>
+                    <!-- Hoja 2: Dilema Clásico del Desarrollador -->
+                    <li><a href="#introduccion" class="nav-link flex items-center px-6 py-3 text-base transition-colors duration-150 rounded-lg hover:bg-slate-700">Dilema del Desarrollador</a></li>
+                    <li><a href="#que-es-evolve" class="nav-link flex items-center px-6 py-3 text-base transition-colors duration-150 rounded-lg hover:bg-slate-700">Arquitectura Modular</a></li>
+                    <li><a href="#anatomia" class="nav-link flex items-center px-6 py-3 text-base transition-colors duration-150 rounded-lg hover:bg-slate-700">Anatomía de un Nodo</a></li>
+                    <li><a href="#flujo" class="nav-link flex items-center px-6 py-3 text-base transition-colors duration-150 rounded-lg hover:bg-slate-700">Flujo de Transacción</a></li>
+                    <li><a href="#soberania" class="nav-link flex items-center px-6 py-3 text-base transition-colors duration-150 rounded-lg hover:bg-slate-700">Soberanía</a></li>
+                    <li><a href="#futuro" class="nav-link flex items-center px-6 py-3 text-base transition-colors duration-150 rounded-lg hover:bg-slate-700">El Futuro Modular</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="flex-1 p-6 md:ml-64">
+            <!-- NUEVA SECCIÓN: Evolve: Redefiniendo el Lanzamiento de Blockchains (Hoja 1) -->
+            <section id="evolve-redefiniendo" class="mb-16">
+                <h1 class="text-4xl font-bold text-blue-400 mb-2">Evolve: Redefiniendo el Lanzamiento de Blockchains</h1>
+                <h2 class="text-2xl font-semibold text-gray-200 mb-4">Un Launch Stack Modular</h2>
+                <p class="text-lg text-gray-400 mb-8">
+                    Evolve es una pila de lanzamiento modular (**Launch Stack**) diseñada para crear **Rollups Soberanos** con la máxima eficiencia.
+                </p>
+
+                <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-blue-700 mb-10">
+                    <h3 class="text-2xl font-bold text-blue-400 mb-4">Definición Central</h3>
+                    <p class="text-lg text-gray-300">
+                        Evolve proporciona una **capa de ejecución soberana** (donde opera la lógica de tu dApp), mientras delega las responsabilidades más complejas y costosas a capas externas especializadas.
+                    </p>
+                </div>
+
+                <h3 class="text-2xl font-bold text-blue-400 mb-4">Objetivos Principales de Evolve</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-gray-800 rounded-lg shadow-md">
+                        <thead>
+                            <tr class="bg-blue-900 text-white">
+                                <th class="px-6 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tl-lg">Objetivo</th>
+                                <th class="px-6 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tr-lg">Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-700 text-gray-300">
+                            <tr class="hover:bg-gray-700">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-blue-300">Soberanía</td>
+                                <td class="px-6 py-4">Mantenimiento del control comunitario sobre upgrades y forks.</td>
+                            </tr>
+                            <tr class="hover:bg-gray-700">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-blue-300">Agnóstico a la VM</td>
+                                <td class="px-6 py-4">Compatibilidad con cualquier Máquina Virtual: Cosmos SDK, EVM (Reth), WASM, o VMs personalizadas.</td>
+                            </tr>
+                            <tr class="hover:bg-gray-700">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-blue-300">Tiempo de Lanzamiento</td>
+                                <td class="px-6 py-4">Reducir el tiempo y costo de lanzamiento de meses a minutos.</td>
+                            </tr>
+                            <tr class="hover:bg-gray-700">
+                                <td class="px-6 py-4 whitespace-nowrap font-medium text-blue-300">Seguridad Compartida</td>
+                                <td class="px-6 py-4">Permite redes soberanas sin requerir un validator set propio.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="mt-8 text-gray-400 italic">
+                    Evolve nace como una evolución de Rollkit, optimizando la experiencia de despliegue para ser más amigable y potente.
+                </p>
+            </section>
+
+            <!-- Sección de Introducción (Hoja 2, ahora segunda sección) -->
+            <section id="introduccion" class="mb-16">
+                <h1 class="text-4xl font-bold text-blue-400 mb-2">El Dilema Clásico del Desarrollador</h1>
+                <h2 class="text-2xl font-semibold text-gray-200 mb-4">Opción de Despliegue</h2>
+                <p class="text-lg text-gray-400 mb-8">
+                    Al lanzar una aplicación descentralizada, los desarrolladores se enfrentan a un dilema fundamental: buscar soberanía total con una blockchain propia o priorizar la velocidad de despliegue sobre una red existente. Cada camino presenta compromisos significativos en términos de costo, tiempo y control.
+                </p>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 text-center">
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-md border border-gray-700">
+                        <h3 class="text-xl font-bold mb-3">Crear una L1 Propia</h3>
+                        <p class="font-semibold text-green-400 mb-2">Ventaja: Soberanía Total</p>
+                        <p class="text-red-400">Desventaja: Meses de trabajo, altos costos y complejidad en coordinar validadores.</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-md border border-gray-700">
+                        <h3 class="text-xl font-bold mb-3">Publicar en una L1 Existente</h3>
+                        <p class="font-semibold text-green-400 mb-2">Ventaja: Despliegue Rápido</p>
+                        <p class="text-red-400">Desventaja: Competencia por recursos, altos costos de gas y limitaciones de escalabilidad.</p>
+                    </div>
+                    <div class="bg-blue-900 p-6 rounded-xl shadow-lg border-2 border-blue-400">
+                        <h3 class="text-xl font-bold text-blue-300 mb-3">La Tercera Vía: Evolve</h3>
+                        <p class="font-semibold text-gray-200 mb-2">Soberanía con Facilidad</p>
+                        <p class="text-gray-400">Lanza tu propia blockchain (un sovereign rollup) con la simplicidad de desplegar un contrato inteligente.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="que-es-evolve" class="mb-16">
+                <h2 class="text-3xl font-bold text-blue-400 mb-4">Arquitectura Modular: ¿Qué es Evolve?</h2>
+                <p class="text-lg text-gray-400 mb-8">
+                    Evolve es un "launch stack" modular, una pila completa de herramientas que te permite lanzar tu propia capa de ejecución soberana. En lugar de construir todo desde cero, Evolve delega tareas complejas como el consenso y la disponibilidad de datos (DA) a capas especializadas, como Celestia, permitiéndote centrarte exclusivamente en la lógica de tu aplicación.
+                </p>
+                <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700">
+                    <h3 class="text-2xl font-bold mb-6 text-center text-blue-400">La Arquitectura Modular</h3>
+                    <div class="relative grid grid-cols-1 md:grid-cols-4 gap-4 text-center text-gray-300">
+                        <div class="absolute top-1/2 left-0 w-full h-0.5 bg-gray-700 -translate-y-1/2 hidden md:block"></div>
+                        <div class="relative p-4">
+                           <div class="mx-auto w-16 h-16 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold text-2xl mb-2 z-10 relative">1</div>
+                           <h4 class="font-bold text-gray-100">Ejecución</h4>
+                           <p class="text-sm text-gray-400">Procesa transacciones y actualiza el estado. Aquí es donde Evolve opera.</p>
+                        </div>
+                        <div class="relative p-4">
+                           <div class="mx-auto w-16 h-16 rounded-full bg-gray-700 text-white flex items-center justify-center font-bold text-2xl mb-2 z-10 relative">2</div>
+                           <h4 class="font-bold text-gray-100">Disponibilidad de Datos</h4>
+                           <p class="text-sm text-gray-400">Garantiza que los datos son públicos y recuperables. Delegado a Celestia.</p>
+                        </div>
+                         <div class="relative p-4">
+                           <div class="mx-auto w-16 h-16 rounded-full bg-gray-700 text-white flex items-center justify-center font-bold text-2xl mb-2 z-10 relative">3</div>
+                           <h4 class="font-bold text-gray-100">Consenso</h4>
+                           <p class="text-sm text-gray-400">Ordena las transacciones de forma segura. También delegado.</p>
+                        </div>
+                         <div class="relative p-4">
+                           <div class="mx-auto w-16 h-16 rounded-full bg-gray-700 text-white flex items-center justify-center font-bold text-2xl mb-2 z-10 relative">4</div>
+                           <h4 class="font-bold text-gray-100">Asentamiento</h4>
+                           <p class="text-sm text-gray-400">Verifica pruebas y resuelve disputas. Opcional e integrable.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="anatomia" class="mb-16">
+                <h2 class="text-3xl font-bold text-blue-400 mb-4">Anatomía de un Nodo Evolve</h2>
+                <p class="text-lg text-gray-400 mb-8">
+                    Un nodo en Evolve funciona como una orquesta, donde cada componente tiene una función específica y coordinada para crear, finalizar y distribuir bloques de transacciones de manera eficiente.
+                </p>
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-center border border-gray-700">
+                        <div class="text-3xl mb-2">🎵</div><h4 class="font-bold text-blue-300">Executor</h4><p class="text-sm text-gray-400">El cerebro creativo que compone nuevos bloques.</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-center border border-gray-700">
+                        <div class="text-3xl mb-2">📥</div><h4 class="font-bold text-blue-300">Reaper</h4><p class="text-sm text-gray-400">Recolecta transacciones del "buzón de sugerencias".</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-center border border-gray-700">
+                        <div class="text-3xl mb-2">🎤</div><h4 class="font-bold text-blue-300">Aggregator</h4><p class="text-sm text-gray-400">El productor que crea y firma los bloques finales.</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-center border border-gray-700">
+                        <div class="text-3xl mb-2">🚚</div><h4 class="font-bold text-blue-300">Submitter</h4><p class="text-sm text-gray-400">El mensajero que envía las grabaciones a distribución.</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg shadow-md text-center border border-gray-700">
+                        <div class="text-3xl mb-2">📚</div><h4 class="font-bold text-blue-300">Syncer</h4><p class="text-sm text-gray-400">El archivista que mantiene todo sincronizado.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="flujo" class="mb-16">
+                <h2 class="text-3xl font-bold text-blue-400 mb-4">Flujo Interactivo de una Transacción</h2>
+                <p class="text-lg text-gray-400 mb-8">
+                    Una transacción en Evolve sigue un ciclo de "doble publicación" único para equilibrar velocidad y seguridad. Usa los botones para avanzar en el proceso y ver cómo interactúan los componentes para lograr una confirmación rápida y una finalidad segura.
+                </p>
+                <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700">
+                    <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                        <!-- Diagrama -->
+                        <div class="w-full lg:w-2/3">
+                            <div class="relative flex flex-col items-center space-y-4">
+                                <!-- Step 1 -->
+                                <div id="flow-step-1" class="step-item w-full p-4 border-2 border-transparent rounded-lg bg-gray-700">
+                                    <h4 class="font-bold text-blue-300">1. Creación</h4>
+                                    <div class="flex items-center justify-center space-x-2 mt-2">
+                                        <span id="comp-executor" class="component-highlight text-xs px-2 py-1 rounded-full bg-gray-600 text-gray-200 transition-colors">Executor</span>
+                                        <span id="comp-reaper" class="component-highlight text-xs px-2 py-1 rounded-full bg-gray-600 text-gray-200 transition-colors">Reaper</span>
+                                        <span id="comp-aggregator-1" class="component-highlight text-xs px-2 py-1 rounded-full bg-gray-600 text-gray-200 transition-colors">Aggregator</span>
+                                    </div>
+                                </div>
+                                <div class="flow-path opacity-0 h-8 w-1 bg-blue-400 rounded" id="path-1-2">↓</div>
+                                <!-- Step 2 -->
+                                <div id="flow-step-2" class="step-item w-full p-4 border-2 border-transparent rounded-lg bg-gray-700">
+                                    <h4 class="font-bold text-blue-300">2. Separación</h4>
+                                    <p class="text-sm text-gray-400 mt-1">Encabezado + Datos (ambos firmados)</p>
+                                     <div class="flex items-center justify-center space-x-2 mt-2">
+                                        <span id="comp-aggregator-2" class="component-highlight text-xs px-2 py-1 rounded-full bg-gray-600 text-gray-200 transition-colors">Aggregator</span>
+                                    </div>
+                                </div>
+                                <div class="flow-path opacity-0 h-8 w-1 bg-blue-400 rounded" id="path-2-3">↓</div>
+                                <!-- Step 3 -->
+                                <div id="flow-step-3" class="step-item w-full p-4 border-2 border-transparent rounded-lg bg-gray-700">
+                                    <h4 class="font-bold text-blue-300">3. Publicación Dual</h4>
+                                    <div class="flex justify-around mt-2 items-center">
+                                        <div class="text-center">
+                                            <p class="font-semibold text-sm text-gray-200">a) Red P2P</p>
+                                            <p class="text-xs text-gray-400">Confirmación Rápida</p>
+                                        </div>
+                                        <span id="comp-submitter" class="component-highlight text-xs px-2 py-1 rounded-full bg-gray-600 text-gray-200 transition-colors">Submitter</span>
+                                        <div class="text-center">
+                                            <p class="font-semibold text-sm text-gray-200">b) Capa DA (Celestia)</p>
+                                            <p class="text-xs text-gray-400">Finalidad Segura</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flow-path opacity-0 h-8 w-1 bg-blue-400 rounded" id="path-3-4">↓</div>
+                                <!-- Step 4 -->
+                                <div id="flow-step-4" class="step-item w-full p-4 border-2 border-transparent rounded-lg bg-gray-700">
+                                    <h4 class="font-bold text-blue-300">4. Verificación</h4>
+                                    <p class="text-sm text-gray-400 mt-1">Otros nodos verifican desde P2P o DA.</p>
+                                     <div class="flex items-center justify-center space-x-2 mt-2">
+                                        <span id="comp-syncer" class="component-highlight text-xs px-2 py-1 rounded-full bg-gray-600 text-gray-200 transition-colors">Syncer</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Controles y descripción -->
+                        <div class="w-full lg:w-1/3 p-4 bg-slate-800 rounded-lg">
+                            <h4 id="flow-title" class="font-bold text-lg mb-2 text-blue-400">Paso 0: Inicio</h4>
+                            <p id="flow-description" class="text-gray-400 min-h-[100px]">Haz clic en 'Siguiente' para comenzar el recorrido del flujo de una transacción.</p>
+                            <div class="mt-4 flex space-x-2">
+                                <button id="prev-step" class="px-4 py-2 bg-gray-600 text-gray-200 rounded-lg hover:bg-gray-700 disabled:opacity-50" disabled>Anterior</button>
+                                <button id="next-step" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Siguiente</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="soberania" class="mb-16">
+                <h2 class="text-3xl font-bold text-blue-400 mb-4">Soberanía: Ser Propietario vs. Inquilino</h2>
+                 <p class="text-lg text-gray-400 mb-8">
+                    La diferencia fundamental entre un rollup soberano (Evolve) y un rollup de contrato inteligente tradicional se puede entender con una simple analogía: ser dueño de tu propia casa versus alquilar un departamento. La soberanía te da el control total sobre las reglas, las actualizaciones y el futuro de tu ecosistema.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                        <h3 class="text-2xl font-bold mb-4 text-center text-blue-300">Inquilino: Rollup de Contrato Inteligente</h3>
+                        <ul class="space-y-3 list-disc list-inside text-gray-400">
+                            <li><strong class="text-gray-200">Reglas del Edificio:</strong> El propietario (la L1 como Ethereum) establece las reglas.</li>
+                            <li><strong class="text-gray-200">Permisos Requeridos:</strong> Necesitas permiso para hacer cambios significativos, a menudo controlados por un multisig.</li>
+                            <li><strong class="text-gray-200">Seguridad Dependiente:</strong> Tu seguridad depende del edificio (la L1), no de ti.</li>
+                            <li><strong class="text-gray-200">Resolución de Disputas:</strong> La L1 siempre es el árbitro final.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg border-2 border-blue-400">
+                        <h3 class="text-2xl font-bold text-blue-400 mb-4 text-center">Propietario: Rollup Soberano (Evolve)</h3>
+                        <ul class="space-y-3 list-disc list-inside text-gray-400">
+                            <li><strong class="text-blue-400">Tus Propias Reglas:</strong> Tú y tu comunidad establecen las reglas.</li>
+                            <li><strong class="text-blue-400">Libertad para Construir:</strong> Puedes renovar o reconstruir cuando quieras mediante forks controlados por la comunidad.</li>
+                            <li><strong class="text-blue-400">Seguridad Propia:</strong> Tu red es el árbitro final, no dependes de un tercero.</li>
+                            <li><strong class="text-blue-400">Flexibilidad Total:</strong> Libertad para innovar, experimentar y usar cualquier VM.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="futuro" class="mb-16">
+                <h2 class="text-3xl font-bold text-blue-400 mb-4">El Futuro es Modular</h2>
+                 <p class="text-lg text-gray-400 mb-8">
+                    Evolve representa un cambio fundamental en cómo concebimos las blockchains, pasando de sistemas monolíticos y costosos a ecosistemas modulares, eficientes y soberanos. Para los desarrolladores, esto significa una era de libertad creativa sin precedentes.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                     <div class="bg-gray-800 p-6 rounded-lg shadow-md border border-gray-700"><h4 class="font-bold text-center text-blue-300">🚀 Lanzamiento Rápido</h4></div>
+                     <div class="bg-gray-800 p-6 rounded-lg shadow-md border border-gray-700"><h4 class="font-bold text-center text-blue-300">🎨 Libertad Creativa</h4></div>
+                     <div class="bg-gray-800 p-6 rounded-lg shadow-md border border-gray-700"><h4 class="font-bold text-center text-blue-300">💸 Costos Reducidos</h4></div>
+                     <div class="bg-gray-800 p-6 rounded-lg shadow-md border border-gray-700"><h4 class="font-bold text-center text-blue-300">⚡ Escalabilidad Real</h4></div>
+                </div>
+                <p class="mt-8 text-center text-xl text-gray-300">
+                    La pregunta ya no es "¿Puedo lanzar una blockchain?", sino <strong class="text-blue-400">"¿Qué voy a construir?"</strong>.
+                </p>
+            </section>
+        </main>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Lógica de navegación activa al hacer scroll
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.4
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === entry.target.id) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+    }, observerOptions);
+
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+
+    // Lógica del flujo de transacción interactivo
+    const prevBtn = document.getElementById('prev-step');
+    const nextBtn = document.getElementById('next-step');
+    const flowTitle = document.getElementById('flow-title');
+    const flowDescription = document.getElementById('flow-description');
+    
+    let currentStep = 0;
+    const stepsData = [
+        {
+            title: "Paso 0: Inicio",
+            description: "La transacción está esperando en la mempool. Haz clic en 'Siguiente' para ver cómo se procesa.",
+            activeElements: [],
+            activePaths: [],
+            activeComponents: []
+        },
+        {
+            title: "Paso 1: Creación del Bloque",
+            description: "El 'Reaper' recolecta transacciones, el 'Executor' las procesa y el 'Aggregator' las empaqueta en un nuevo bloque.",
+            activeElements: ['flow-step-1'],
+            activePaths: [],
+            activeComponents: ['comp-executor', 'comp-reaper', 'comp-aggregator-1']
+        },
+        {
+            title: "Paso 2: Separación y Firma",
+            description: "El 'Aggregator' divide el bloque en 'Encabezado' (metadatos) y 'Datos' (contenido), y firma criptográficamente ambas partes.",
+            activeElements: ['flow-step-1', 'flow-step-2'],
+            activePaths: ['path-1-2'],
+            activeComponents: ['comp-aggregator-2']
+        },
+        {
+            title: "Paso 3: Publicación Dual",
+            description: "El 'Submitter' envía el bloque a dos destinos: a la red P2P para una confirmación rápida y a la Capa de Datos (Celestia) para una finalidad segura.",
+            activeElements: ['flow-step-1', 'flow-step-2', 'flow-step-3'],
+            activePaths: ['path-1-2', 'path-2-3'],
+            activeComponents: ['comp-submitter']
+        },
+        {
+            title: "Paso 4: Verificación",
+            description: "Finalmente, otros nodos usan su 'Syncer' para mantenerse actualizados, verificando los nuevos bloques desde la red P2P o la Capa de Datos, completando el ciclo.",
+            activeElements: ['flow-step-1', 'flow-step-2', 'flow-step-3', 'flow-step-4'],
+            activePaths: ['path-1-2', 'path-2-3', 'path-3-4'],
+            activeComponents: ['comp-syncer']
+        }
+    ];
+
+    function updateFlowUI() {
+        const step = stepsData[currentStep];
+        flowTitle.textContent = step.title;
+        flowDescription.textContent = step.description;
+
+        // Reset all styles
+        document.querySelectorAll('.step-item, .flow-path, .component-highlight').forEach(el => {
+            el.classList.remove('active');
+        });
+
+        // Activate current step elements
+        step.activeElements.forEach(id => document.getElementById(id)?.classList.add('active'));
+        step.activePaths.forEach(id => document.getElementById(id)?.classList.add('active'));
+        // Delay component highlight for better visual flow
+        setTimeout(() => {
+             step.activeComponents.forEach(id => document.getElementById(id)?.classList.add('active'));
+        }, 300);
+
+
+        // Update button states
+        prevBtn.disabled = currentStep === 0;
+        nextBtn.disabled = currentStep === stepsData.length - 1;
+    }
+
+    nextBtn.addEventListener('click', () => {
+        if (currentStep < stepsData.length - 1) {
+            currentStep++;
+            updateFlowUI();
+        }
+    });
+
+    prevBtn.addEventListener('click', () => {
+        if (currentStep > 0) {
+            currentStep--;
+            updateFlowUI();
+        }
+    });
+
+    // Initial UI state
+    updateFlowUI();
+});
+</script>
+
+</body>
+</html>
